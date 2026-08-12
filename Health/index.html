@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hospital Workflow Automation Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">MedFlow</div>
+    <nav class="nav">
+      <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+      <button class="nav-btn" data-tab="ot">OT Workflow</button>
+      <button class="nav-btn" data-tab="cssd">CSSD</button>
+      <button class="nav-btn" data-tab="admissions">Admissions</button>
+      <button class="nav-btn" data-tab="alerts">Alerts</button>
+      <button class="nav-btn" data-tab="reports">Reports</button>
+    </nav>
+    <div class="user-info">Admin -  SVPCET Hospital</div>
+  </header>
+
+  <main class="container">
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="tab-content active">
+      <h2>Operational Overview</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>OT Utilization</h3>
+          <div class="stat" id="ot-utilization">--%</div>
+          <p>Today</p>
+        </div>
+        <div class="card">
+          <h3>Active Surgeries</h3>
+          <div class="stat" id="active-surgeries">--</div>
+          <p>In progress</p>
+        </div>
+        <div class="card">
+          <h3>Pending Instruments</h3>
+          <div class="stat" id="pending-instruments">--</div>
+          <p>CSSD</p>
+        </div>
+        <div class="card">
+          <h3>Patient Readiness</h3>
+          <div class="stat" id="patient-readiness">--%</div>
+          <p>Ready for OT</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>OT Schedule (Today)</h3>
+          <table class="data-table" id="ot-schedule-table">
+            <thead>
+              <tr>
+                <th>OT</th>
+                <th>Patient</th>
+                <th>Procedure</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h3>Recent Alerts</h3>
+          <ul class="alert-list" id="dashboard-alerts"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- OT WORKFLOW -->
+    <section id="ot" class="tab-content">
+      <h2>Operating Theatre Workflow</h2>
+      <div class="filters">
+        <label>OT:
+          <select id="ot-filter">
+            <option value="all">All</option>
+            <option value="OT1">OT1</option>
+            <option value="OT2">OT2</option>
+            <option value="OT3">OT3</option>
+          </select>
+        </label>
+        <label>Status:
+          <select id="status-filter">
+            <option value="all">All</option>
+            <option value="Scheduled">Scheduled</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+            <option value="Delayed">Delayed</option>
+          </select>
+        </label>
+      </div>
+
+      <table class="data-table" id="ot-workflow-table">
+        <thead>
+          <tr>
+            <th>OT</th>
+            <th>Patient ID</th>
+            <th>Procedure</th>
+            <th>Scheduled Time</th>
+            <th>Stage</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="panel" style="margin-top: 20px;">
+        <h3>OT Timeline (Selected)</h3>
+        <div id="ot-timeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- CSSD -->
+    <section id="cssd" class="tab-content">
+      <h2>CSSD – Sterile Instrument Tracking</h2>
+      <div class="filters">
+        <label>Pack ID:
+          <input type="text" id="cssd-pack-search" placeholder="Search pack ID" />
+        </label>
+        <label>Status:
+          <select id="cssd-status-filter">
+            <option value="all">All</option>
+            <option value="In Sterilization">In Sterilization</option>
+            <option value="Sterile">Sterile</option>
+            <option value="In Use">In Use</option>
+            <option value="Expired">Expired</option>
+          </select>
+        </label>
+      </div>
+
+      <table class="data-table" id="cssd-table">
+        <thead>
+          <tr>
+            <th>Pack ID</th>
+            <th>Instrument Set</th>
+            <th>Current Status</th>
+            <th>Expiry</th>
+            <th>Location</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- ADMISSIONS -->
+    <section id="admissions" class="tab-content">
+      <h2>Admissions & Patient Readiness</h2>
+      <div class="filters">
+        <label>Patient ID:
+          <input type="text" id="patient-search" placeholder="Search patient ID" />
+        </label>
+        <label>Readiness:
+          <select id="readiness-filter">
+            <option value="all">All</option>
+            <option value="Ready">Ready</option>
+            <option value="Pending">Pending</option>
+          </select>
+        </label>
+      </div>
+
+      <table class="data-table" id="admissions-table">
+        <thead>
+          <tr>
+            <th>Patient ID</th>
+            <th>Name</th>
+            <th>Admission Time</th>
+            <th>Consent</th>
+            <th>Pre-op Done</th>
+            <th>Readiness</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- ALERTS -->
+    <section id="alerts" class="tab-content">
+      <h2>Alerts & Notifications</h2>
+      <div class="filters">
+        <label>Severity:
+          <select id="alert-severity">
+            <option value="all">All</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </label>
+        <button id="clear-alerts-btn" class="btn">Clear Resolved</button>
+      </div>
+      <table class="data-table" id="alerts-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Module</th>
+            <th>Message</th>
+            <th>Severity</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reports" class="tab-content">
+      <h2>Utilization & Performance Reports</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Avg OT Turnover Time</h3>
+          <div class="stat" id="avg-turnover">-- min</div>
+        </div>
+        <div class="card">
+          <h3>Delay Causes (Top)</h3>
+          <div class="stat" id="top-delay-cause">--</div>
+        </div>
+        <div class="card">
+          <h3>Instrument Pack Expiry Rate</h3>
+          <div class="stat" id="expiry-rate">--%</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>OT Utilization Trend (Last 7 Days)</h3>
+        <canvas id="ot-util-chart" width="800" height="300"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
